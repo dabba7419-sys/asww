@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Firebase Login Page</title>
+</head>
+<body>
+
+<h2>Login Form</h2>
+<form id="loginForm">
+  <input type="email" id="email" placeholder="Email" required /><br /><br />
+  <input type="password" id="password" placeholder="Password" required /><br /><br />
+  <button type="submit">Login</button>
+</form>
+
+<p id="status"></p>
+
+<!-- Firebase SDK with modules -->
+<script type="module">
+  // Import the functions you need from the SDKs
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+  // Your Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAZ56Ok8P1PSEi6jYN5JglEzhCdCKQnPJ0",
+    authDomain: "asww-4d418.firebaseapp.com",
+    projectId: "asww-4d418",
+    storageBucket: "asww-4d418.firebaseapp.com",
+    messagingSenderId: "145386254053",
+    appId: "1:145386254053:web:a83cbad892880619d1ae0c",
+    measurementId: "G-KWVKDGLBT1"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // Handle form submission
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const status = document.getElementById('status');
+
+    // Sign in user with Firebase
+    signInWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        // Signed in
+        const user = userCredential.user;
+        status.textContent = Welcome, ${user.email};
+        // You can also share user data with your database here if needed
+      })
+      .catch((error) => {
+        status.textContent = Error: ${error.message};
+      });
+  });
+</script>
+
+</body>
+</html>
